@@ -166,7 +166,7 @@ def brand_currency(car):
     name = normalize(car.get("name", ""))
     if any(token in name for token in ("haval", "geely", "chery", "changan", "tank")):
         return "CNY"
-    return "USD"
+    return None
 
 
 def clamp_ratio(ratio, max_change):
@@ -197,12 +197,15 @@ def apply_currency_index(cars, metadata, current_rates):
         if not isinstance(car, dict):
             continue
         currency = brand_currency(car)
-        price_ratio = clamp_ratio(
-            weighted_fx_ratio(old_rates, current_rates, currency, PRICE_FX_EXPOSURE),
-            MAX_WEEKLY_PRICE_CHANGE,
-        )
+        price_ratio = 1.0
+        if currency:
+            price_ratio = clamp_ratio(
+                weighted_fx_ratio(old_rates, current_rates, currency, PRICE_FX_EXPOSURE),
+                MAX_WEEKLY_PRICE_CHANGE,
+            )
+        service_currency = currency or "USD"
         service_ratio = clamp_ratio(
-            weighted_fx_ratio(old_rates, current_rates, currency, SERVICE_FX_EXPOSURE),
+            weighted_fx_ratio(old_rates, current_rates, service_currency, SERVICE_FX_EXPOSURE),
             MAX_WEEKLY_SERVICE_CHANGE,
         )
         try:

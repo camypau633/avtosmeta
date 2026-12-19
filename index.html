@@ -3,83 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10151d">
-  <meta name="description" content="АвтоДуэль — сравните реальную стоимость владения двумя автомобилями в России: топливо, кредит, налог, ОСАГО, ТО и потеря стоимости.">
+  <meta name="theme-color" content="#111820">
+  <meta name="description" content="Рассчитайте стоимость владения автомобилем в России: бензин, налог, ОСАГО, ТО, кредит и потеря цены. Сравните две машины на срок от года до пяти лет.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://camypau633.github.io/AvtoDuel/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="АвтоДуэль — сколько на самом деле стоит автомобиль?">
-  <meta property="og:description" content="Сравните два автомобиля и узнайте, кто дешевле в содержании за 1, 3 или 5 лет.">
   <meta property="og:locale" content="ru_RU">
-  <title>АвтоДуэль — калькулятор стоимости владения автомобилем</title>
+  <meta property="og:site_name" content="АвтоДуэль">
+  <meta property="og:title" content="Сколько на самом деле стоит ваша машина — АвтоДуэль">
+  <meta property="og:description" content="Сравните две машины по полной стоимости владения: топливо, налог, ОСАГО, ТО, кредит и потеря цены.">
+  <meta property="og:url" content="https://camypau633.github.io/AvtoDuel/">
+  <meta name="twitter:card" content="summary">
+  <title>Калькулятор стоимости владения автомобилем — сравнить расходы | АвтоДуэль</title>
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"АвтоДуэль — калькулятор стоимости владения автомобилем",
+    "url":"https://camypau633.github.io/AvtoDuel/",
+    "applicationCategory":"FinanceApplication",
+    "operatingSystem":"Любой браузер",
+    "browserRequirements":"JavaScript включён",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},
+    "description":"Бесплатный калькулятор TCO для сравнения расходов на два автомобиля в России."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"Что выгоднее в 2026 году: новый китайский кроссовер или б/у японец?","acceptedAnswer":{"@type":"Answer","text":"Однозначного ответа нет. Новый автомобиль обычно проще прогнозировать по гарантии и первым ТО, но он может быстрее терять цену. Подержанный японский кроссовер часто медленнее дешевеет, зато его возраст, пробег и возможный ремонт повышают риск расходов. Сравните конкретные цену покупки, пробег, состояние, страховку и остаточную стоимость."}},
+      {"@type":"Question","name":"Как считается транспортный налог на гибриды и электромобили в России?","acceptedAnswer":{"@type":"Answer","text":"Транспортный налог зависит от мощности, региона регистрации и действующих региональных ставок и льгот. Для гибрида учитываются сведения о мощности в регистрационных документах. Для электромобиля также нельзя автоматически считать налог нулевым: проверьте льготы и правила своего региона. Значение в калькуляторе предварительное."}},
+      {"@type":"Question","name":"Сколько в среднем теряет в цене новый автомобиль за первые 3 года?","acceptedAnswer":{"@type":"Answer","text":"Единого процента нет: влияют марка, курс валют, скидки на новые машины, дефицит запчастей, пробег и состояние. Для чернового расчёта часто используют широкий ориентир порядка 25–45% за три года, но отдельные модели могут отклоняться заметно сильнее."}},
+      {"@type":"Question","name":"Как учитывается стоимость ОСАГО и планового ТО в расчёте?","acceptedAnswer":{"@type":"Answer","text":"В расчёт попадают введённые годовые оценки ОСАГО и планового обслуживания, умноженные на срок владения. Реальная цена полиса зависит от региона, мощности, коэффициентов и водителей; стоимость ТО — от дилера, регламента, расходников и пробега. Введите свои предложения и цены, чтобы уточнить результат."}}
+    ]
+  }
+  </script>
   <script defer src="cars-data.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="АвтоДуэль — главная"><span class="brand-mark">A<span>↔</span></span><span>АВТО<span class="brand-accent">ДУЭЛЬ</span><small>ЧЕСТНОЕ СРАВНЕНИЕ ВЛАДЕНИЯ</small></span></a>
-    <div class="topbar-right"><span class="local-badge"><i></i> Расчёт на вашем устройстве</span><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">☼</button></div>
-  </header>
-
-  <main class="shell">
-    <section class="hero">
-      <div class="eyebrow"><span class="eyebrow-line"></span> НЕ ЦЕНА ПОКУПКИ. ЦЕНА ВЛАДЕНИЯ.</div>
-      <h1>Два автомобиля.<br><span>Один честный победитель.</span></h1>
-      <p class="hero-copy">Сравните расходы на топливо, кредит, налоги, обслуживание и потерю стоимости. Узнайте, какой автомобиль действительно выгоднее.</p>
-      <div class="hero-stats"><div><b>1–5 лет</b><span>период сравнения</span></div><div><b>18 моделей</b><span>в каталоге</span></div><div><b>0 ₽</b><span>за использование</span></div></div>
-    </section>
-
-    <div class="ad-slot" aria-label="Место для рекламного блока РСЯ"><span>РЕКЛАМНОЕ МЕСТО</span></div>
-    <nav class="stepper" aria-label="Этапы расчёта">
-      <div class="step active" data-step-indicator="1"><span>01</span><b>Выбор авто</b></div><div class="step-line"></div>
-      <div class="step" data-step-indicator="2"><span>02</span><b>Параметры</b></div><div class="step-line"></div>
-      <div class="step" data-step-indicator="3"><span>03</span><b>Вердикт</b></div>
-    </nav>
-
-    <section class="screen active" id="screen1">
-      <div class="section-heading"><div><div class="eyebrow">СТАРТ ДУЭЛИ</div><h2>Кого выставим на старт?</h2><p>Выберите готовый сценарий или соберите свою пару.</p></div><span class="section-count">ШАГ 1 / 3</span></div>
-      <div class="preset-grid">
-        <button class="preset-card" data-preset="jolion-rav4"><span class="preset-icon">⚡</span><span class="preset-tag">ПОПУЛЯРНЫЙ СПОР</span><b>Новый Jolion<br>vs б/у RAV4</b><small>Китайский кроссовер против японской классики</small><span class="preset-arrow">↗</span></button>
-        <button class="preset-card" data-preset="petrol-hybrid"><span class="preset-icon">♻</span><span class="preset-tag">РАСХОДЫ НА ТОПЛИВО</span><b>Бензин<br>vs гибрид</b><small>Сравним ежедневные затраты на энергию</small><span class="preset-arrow">↗</span></button>
-        <button class="preset-card" data-preset="vesta-rio"><span class="preset-icon">🏁</span><span class="preset-tag">БЮДЖЕТНЫЙ КЛАСС</span><b>Новая Vesta<br>vs б/у Rio</b><small>Новое российское авто против проверенного б/у</small><span class="preset-arrow">↗</span></button>
-      </div>
-      <div class="duel-selectors">
-        <article class="car-picker"><div class="picker-top"><span class="car-number">01</span><span class="picker-label">ПЕРВЫЙ УЧАСТНИК</span></div><h3>Автомобиль №1</h3><label for="car1Select">Модель из каталога</label><select id="car1Select"></select><div class="car-preview" id="car1Preview"></div><button class="text-button" id="custom1">＋ Ввести свой автомобиль</button></article>
-        <div class="versus">VS</div>
-        <article class="car-picker"><div class="picker-top"><span class="car-number second">02</span><span class="picker-label">ВТОРОЙ УЧАСТНИК</span></div><h3>Автомобиль №2</h3><label for="car2Select">Модель из каталога</label><select id="car2Select"></select><div class="car-preview" id="car2Preview"></div><button class="text-button" id="custom2">＋ Ввести свой автомобиль</button></article>
-      </div>
-      <div class="screen-actions"><span class="muted-note">Все цены и характеристики можно изменить на следующем шаге.</span><button class="primary-button" id="toStep2">Настроить дуэль <span>→</span></button></div>
-    </section>
-
-    <section class="screen" id="screen2">
-      <div class="section-heading"><div><div class="eyebrow">НАСТРОЙКА РАСХОДОВ</div><h2>Считаем по твоим условиям</h2><p>Укажи параметры эксплуатации — калькулятор пересчитает обе машины.</p></div><span class="section-count">ШАГ 2 / 3</span></div>
-      <div class="ownership-settings">
-        <div><label for="years">Срок владения</label><select id="years"><option value="1">1 год</option><option value="3" selected>3 года</option><option value="5">5 лет</option></select></div>
-        <div><label for="mileage">Пробег в год, км</label><input id="mileage" type="number" min="1000" max="100000" step="1000" value="15000"></div>
-        
-      </div>
-      <div class="cars-form-grid">
-        <article class="edit-card"><div class="edit-card-head"><span class="car-number">01</span><div><span class="picker-label">ПЕРВЫЙ УЧАСТНИК</span><h3 id="formTitle1">Автомобиль №1</h3></div></div><div id="form1" class="car-form"></div></article>
-        <article class="edit-card"><div class="edit-card-head"><span class="car-number second">02</span><div><span class="picker-label">ВТОРОЙ УЧАСТНИК</span><h3 id="formTitle2">Автомобиль №2</h3></div></div><div id="form2" class="car-form"></div></article>
-      </div>
-      <div class="assumption-note"><b>Важно о точности.</b> Налог, ОСАГО, ТО и остаточная стоимость — ориентировочные оценки. Реальные суммы зависят от региона, водителя, комплектации, состояния машины и тарифов. Перед покупкой уточняйте их отдельно.</div>
-      <div class="ad-slot ad-slot-inline" aria-label="Место для рекламного блока РСЯ"><span>РЕКЛАМНОЕ МЕСТО</span></div>
-      <div class="screen-actions"><button class="secondary-button" id="backTo1">← Назад</button><button class="primary-button" id="calculate">Рассчитать дуэль <span>→</span></button></div>
-    </section>
-
-    <section class="screen" id="screen3">
-      <div class="result-header"><div><div class="eyebrow">ФИНИШНАЯ ПРЯМАЯ</div><h2>Вердикт дуэли</h2><p>Сколько денег останется у владельца за выбранный период.</p></div><span class="section-count">ШАГ 3 / 3</span></div>
-      <div class="winner-banner" id="winnerBanner"></div>
-      <div class="result-cars" id="resultCars"></div>
-      <div class="chart-card"><div class="chart-heading"><div><span class="picker-label">СТРУКТУРА ВЛАДЕНИЯ</span><h3>Из чего складываются расходы</h3></div><span class="chart-period" id="chartPeriod">3 ГОДА</span></div><div id="costBars" class="cost-bars"></div><div class="chart-legend"><span><i class="legend-dot fuel"></i>Энергия</span><span><i class="legend-dot tax"></i>Налог</span><span><i class="legend-dot insurance"></i>ОСАГО</span><span><i class="legend-dot service"></i>ТО</span><span><i class="legend-dot credit"></i>Кредит</span><span><i class="legend-dot depreciation"></i>Потеря цены</span></div></div>
-      <div class="result-details" id="resultDetails"></div>
-      <div class="share-card"><div><span class="picker-label">ПОДЕЛИСЬ РЕЗУЛЬТАТОМ</span><h3>Пусть друзья решат, кто прав</h3><p>Ссылка сохранит все параметры расчёта. А картинку можно отправить в Telegram, VK или автоклуб.</p></div><div class="share-actions"><button class="primary-button" id="copyLink">⧉ Скопировать ссылку</button><button class="secondary-button" id="downloadCard">↓ Скачать карточку 1080×1080</button></div><canvas id="shareCanvas" width="1080" height="1080" aria-label="Карточка результата АвтоДуэль" hidden></canvas></div>
-      <div class="offers-grid"><a class="offer-card" href="https://www.banki.ru/insurance/" target="_blank" rel="noopener"><span>🛡</span><b>Рассчитать ОСАГО</b><small>Сравнить предложения страховых</small><i>↗</i></a><a class="offer-card" href="https://гибдд.рф/check/auto" target="_blank" rel="noopener"><span>🔎</span><b>Проверить авто по VIN</b><small>Официальная проверка истории</small><i>↗</i></a><a class="offer-card" href="https://www.banki.ru/products/autocredits/" target="_blank" rel="noopener"><span>💳</span><b>Подобрать автокредит</b><small>Изучить кредитные предложения</small><i>↗</i></a></div>
-      <div class="screen-actions"><button class="secondary-button" id="editDuel">← Изменить параметры</button><button class="primary-button" id="newDuel">Новая дуэль ↻</button></div>
-      <p class="disclaimer">АвтоДуэль — информационный калькулятор, а не финансовая рекомендация. Цены и коэффициенты ориентировочные, не являются публичной офертой. Фактическая стоимость владения может отличаться.</p>
-    </section>
-  </main>
-  <footer><span>© 2026 АВТОДУЭЛЬ</span><span>Сделано для разумного выбора автомобиля</span><a href="#top" id="toTop">НАВЕРХ ↑</a></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body>
-</html>
+<header class="topbar"><a class="brand" href="./" aria-label="АвтоДуэль — главная"><span class="brand-mark">AD</span><span>АВТО<span>ДУЭЛЬ</span><small>КАЛЬКУЛЯТОР РАСХОДОВ НА АВТО</small></span></a><div class="topbar-right"><span class="local-badge">Расчёт работает прямо в браузере</span><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">◐</button></div></header>
+<main class="shell">
+<section class="hero"><div class="eyebrow">ПОЛНАЯ СТОИМОСТЬ ВЛАДЕНИЯ · TCO</div><h1>Сколько на самом деле сжирает ваша машина за 3 года</h1><p class="hero-copy">Считаем не только ценник в салоне. Добавьте бензин, налог, ОСАГО, ТО, кредит и потерю цены при продаже — и сравните две машины на одинаковом пробеге.</p><div class="hero-stats"><div><b>45 моделей</b><span>в каталоге</span></div><div><b>1–5 лет</b><span>срок расчёта</span></div><div><b>Бесплатно</b><span>без регистрации</span></div></div></section>
+<div class="ad-slot" aria-label="Место для рекламного блока РСЯ"><span>РЕКЛАМНЫЙ БЛОК</span></div>
+<nav class="stepper" aria-label="Этапы расчёта"><div class="step active" data-step-indicator="1"><span>01</span><b>Выбрать машины</b></div><div class="step-line"></div><div class="step" data-step-indicator="2"><span>02</span><b>Указать расходы</b></div><div class="step-line"></div><div class="step" data-step-indicator="3"><span>03</span><b>Сравнить итог</b></div></nav>
+<section class="screen active" id="screen1">
+<div class="section-heading"><div><div class="eyebrow">БЫСТРЫЕ СРАВНЕНИЯ</div><h2>С кем сравниваем?</h2><p>Начните с готовой пары или найдите свои модели в каталоге.</p></div><span class="section-count">ШАГ 1 / 3</span></div>
+<div class="preset-grid">
+<button class="preset-card" data-preset="jolion-rav4"><span class="preset-tag">НОВЫЙ ПРОТИВ Б/У</span><b>Haval Jolion против Toyota RAV4</b><small>Новый кроссовер из салона и японец с пробегом.</small></button>
+<button class="preset-card" data-preset="petrol-hybrid"><span class="preset-tag">РАСХОД НА ТОПЛИВО</span><b>Бензин против гибрида</b><small>Сравните затраты на энергию при вашем пробеге.</small></button>
+<button class="preset-card" data-preset="vesta-rio"><span class="preset-tag">ДОСТУПНЫЕ СЕДАНЫ</span><b>LADA Vesta против Kia Rio</b><small>Новая машина или проверенный вариант с пробегом.</small></button>
+</div>
+<div class="duel-selectors">
+<article class="car-picker"><div class="picker-top"><span class="car-number">01</span><span class="picker-label">ПЕРВАЯ МАШИНА</span></div><h3>Автомобиль №1</h3><label for="car1Search">Найти по названию</label><input id="car1Search" class="car-search" type="search" placeholder="Например, Toyota или Haval" autocomplete="off"><label for="car1Select">Модель из каталога</label><select id="car1Select"></select><div class="car-preview" id="car1Preview"></div><button class="text-button" id="custom1">+ Ввести свои характеристики</button></article>
+<div class="versus">VS</div>
+<article class="car-picker"><div class="picker-top"><span class="car-number second">02</span><span class="picker-label">ВТОРАЯ МАШИНА</span></div><h3>Автомобиль №2</h3><label for="car2Search">Найти по названию</label><input id="car2Search" class="car-search" type="search" placeholder="Например, Mazda или LADA" autocomplete="off"><label for="car2Select">Модель из каталога</label><select id="car2Select"></select><div class="car-preview" id="car2Preview"></div><button class="text-button" id="custom2">+ Ввести свои характеристики</button></article>
+</div>
+<div class="screen-actions"><span class="muted-note">Цены и параметры можно поправить перед расчётом.</span><button class="primary-button" id="toStep2">Дальше: расходы <span>→</span></button></div>
+</section>
+<section class="screen" id="screen2">
+<div class="section-heading"><div><div class="eyebrow">ВАШИ УСЛОВИЯ ЭКСПЛУАТАЦИИ</div><h2>Сколько и как ездите?</h2><p>Поставьте свои цены на топливо, обслуживание и страховку — результат будет ближе к реальности.</p></div><span class="section-count">ШАГ 2 / 3</span></div>
+<div class="ownership-settings"><div><label for="years">Сколько лет планируете ездить</label><select id="years"><option value="1">1 год</option><option value="3" selected>3 года</option><option value="5">5 лет</option></select></div><div><label for="mileage">Пробег за год, км</label><input id="mileage" type="number" min="1000" max="100000" step="1000" value="15000"></div></div>
+<div class="cars-form-grid"><article class="edit-card"><div class="edit-card-head"><span class="car-number">01</span><div><span class="picker-label">ПЕРВАЯ МАШИНА</span><h3 id="formTitle1">Автомобиль №1</h3></div></div><div id="form1" class="car-form"></div></article><article class="edit-card"><div class="edit-card-head"><span class="car-number second">02</span><div><span class="picker-label">ВТОРАЯ МАШИНА</span><h3 id="formTitle2">Автомобиль №2</h3></div></div><div id="form2" class="car-form"></div></article></div>
+<div class="assumption-note"><b>Что важно знать.</b> Налог зависит от региона и мощности по документам. ОСАГО — от региона, водителей и коэффициентов. ТО — от пробега и выбранного сервиса. Введите свои суммы, если уже получили расчёт или заказ-наряд.</div>
+<div class="ad-slot ad-slot-inline" aria-label="Место для рекламного блока РСЯ"><span>РЕКЛАМНЫЙ БЛОК</span></div>
+<div class="screen-actions"><button class="secondary-button" id="backTo1">← К выбору машин</button><button class="primary-button" id="calculate">Посчитать расходы <span>→</span></button></div>
+</section>
+<section class="screen" id="screen3">
+<div class="result-header"><div><div class="eyebrow">ИТОГ ЗА ВЫБРАННЫЙ СРОК</div><h2>Во сколько обойдётся владение</h2><p>Сравнение учитывает потерю цены, эксплуатацию и проценты по кредиту.</p></div><span class="section-count">ШАГ 3 / 3</span></div>
+<div class="winner-banner" id="winnerBanner"></div><div class="result-cars" id="resultCars"></div>
+<div class="chart-card"><div class="chart-heading"><div><span class="picker-label">ИЗ ЧЕГО СКЛАДЫВАЕТСЯ СУММА</span><h3>Доли расходов по каждой машине</h3></div><span class="chart-period" id="chartPeriod">3 ГОДА</span></div><div id="costBars" class="cost-bars"></div><div class="chart-legend"><span><i class="legend-dot fuel"></i>Топливо / энергия</span><span><i class="legend-dot depreciation"></i>Потеря цены</span><span><i class="legend-dot credit"></i>Кредит</span><span><i class="legend-dot tax"></i>Налог и ОСАГО</span><span><i class="legend-dot service"></i>ТО</span></div></div>
+<div class="result-details" id="resultDetails"></div>
+<div class="share-card"><div><span class="picker-label">ОТПРАВИТЬ СРАВНЕНИЕ</span><h3>Покажите расчёт друзьям</h3><p>Ссылка сохраняет обе машины и все введённые параметры. Карточка подойдёт для Telegram, VK и автомобильного чата.</p></div><div class="share-actions"><button class="primary-button" id="copyLink">Скопировать ссылку</button><button class="secondary-button" id="downloadCard">Скачать карточку 1080 × 1080</button></div><canvas id="shareCanvas" width="1080" height="1080" hidden></canvas></div>
+<div class="offers-grid"><a class="offer-card" href="https://www.banki.ru/insurance/" target="_blank" rel="noopener"><span class="offer-icon">ОСАГО</span><b>Посчитать полис</b><small>Узнать цену страховки</small><i>↗</i></a><a class="offer-card" href="https://гибдд.рф/check/auto" target="_blank" rel="noopener"><span class="offer-icon">VIN</span><b>Проверить историю авто</b><small>Залоги, ограничения и ДТП</small><i>↗</i></a><a class="offer-card" href="https://www.banki.ru/products/autocredits/" target="_blank" rel="noopener"><span class="offer-icon">КРЕДИТ</span><b>Сравнить автокредиты</b><small>Посмотреть условия банков</small><i>↗</i></a></div>
+<div class="screen-actions"><button class="secondary-button" id="editDuel">← Изменить параметры</button><button class="primary-button" id="newDuel">Новый расчёт</button></div>
+<p class="disclaimer">Результат ориентировочный, а не предложение купить или продать автомобиль. Каталожные цены и коэффициенты — оценки для сравнения, а не текущие объявления. Перед сделкой проверьте конкретный автомобиль и пересчитайте расходы по своим тарифам.</p>
+</section>
+<section class="seo-content" aria-labelledby="tco-title">
+<article class="seo-article"><div class="eyebrow">ПАМЯТКА ПО РАСХОДАМ</div><h2 id="tco-title">Как правильно рассчитать стоимость владения автомобилем (TCO) в 2026 году</h2><p>Цена в объявлении или прайсе дилера — только начало. Чтобы понять, сколько машина действительно заберёт из семейного бюджета, считают <strong>TCO (Total Cost of Ownership)</strong> — полную стоимость владения за выбранный период.</p>
+<h3>Из чего складывается TCO</h3><p><strong>Потеря стоимости.</strong> Через три года автомобиль обычно нельзя продать за цену покупки. Разница между покупкой и ожидаемой ценой продажи часто становится одной из крупнейших статей расходов. На неё влияют марка, скидки на новые машины, пробег, состояние и ситуация на рынке.</p>
+<p><strong>Топливо и энергия.</strong> Умножьте реальный расход на годовой пробег и цену литра или киловатт-часа. Зимой бензиновый мотор дольше прогревается, короткие поездки увеличивают расход, а отопление и холод снижают эффективность электромобиля. Для честного сравнения лучше брать не паспортную цифру, а свой средний расход.</p>
+<p><strong>Кредит.</strong> В TCO учитывают проценты банку, а не всю сумму кредита второй раз: стоимость самого автомобиля уже отражена через потерю его цены. При досрочной продаже остаток долга и условия досрочного погашения стоит проверить отдельно.</p>
+<p><strong>Налог, ОСАГО и обслуживание.</strong> Транспортный налог зависит от региона и мощности, страховка — от тарифных коэффициентов и водителей, а ТО — от регламента и цен сервиса. Добавьте шины, сезонное хранение, ремонт и парковку вручную, если они существенны именно для вас.</p>
+<h3>Как сравнивать две машины без самообмана</h3><p>Задайте обеим машинам одинаковый годовой пробег и срок владения. Используйте актуальные предложения по страховке и ТО, укажите цену топлива на своей заправке и реалистичную цену будущей продажи. Сравнивайте не только общую сумму, но и стоимость километра: дорогая машина с небольшим расходом не обязательно окажется дешевле в итоге.</p>
+<p class="seo-note">Цены и нормы в каталоге — отправная точка, а не котировка рынка. Результат особенно чувствителен к амортизации, пробегу и стоимости ремонта.</p></article>
+<section class="faq" aria-labelledby="faq-title"><div class="eyebrow">ОТВЕТЫ НА ЧАСТЫЕ ВОПРОСЫ</div><h2 id="faq-title">Что ещё важно учесть</h2>
+<details><summary>Что выгоднее в 2026 году: новый китайский кроссовер или б/у японец?</summary><p>Универсального победителя нет. Новый автомобиль проще прогнозировать по гарантии и первым ТО, но он может быстрее терять цену. Подержанный японский кроссовер иногда медленнее дешевеет, зато возраст, пробег и риск ремонта могут съесть разницу. Сравнивайте конкретные экземпляры, историю обслуживания, цену продажи и страховку.</p></details>
+<details><summary>Как считается транспортный налог на гибриды и электромобили в России?</summary><p>Налог зависит от мощности, региона регистрации и действующих региональных ставок и льгот. Для гибрида важны сведения о мощности в регистрационных документах. Для электромобиля нельзя автоматически ставить нулевой налог: льготы различаются по регионам. В калькуляторе используется упрощённая оценка — точную сумму проверьте на сайте ФНС для своего региона.</p></details>
+<details><summary>Сколько в среднем теряет в цене новый автомобиль за первые 3 года?</summary><p>Единого процента нет. Для предварительного расчёта можно взять широкий ориентир 25–45% за три года, но конкретная модель может потерять заметно меньше или больше. Влияют скидки на новые машины, курс валют, спрос, пробег, состояние и доступность запчастей.</p></details>
+<details><summary>Как учитывается стоимость ОСАГО и планового ТО в расчёте?</summary><p>Калькулятор умножает введённую годовую стоимость ОСАГО и ТО на срок владения. Полис зависит от региона, мощности, коэффициентов и списка водителей; ТО — от регламента, пробега, расходников и сервиса. Замените каталожную оценку на свои реальные предложения.</p></details>
+</section></section>
+</main>
+<footer><span>© 2026 АвтоДуэль</span><span>Расчёт расходов на автомобиль без регистрации</span><a href="#" id="toTop">Наверх ↑</a></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>

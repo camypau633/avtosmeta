@@ -365,8 +365,10 @@ def main():
         log("Не удалось прочитать каталог; файл оставлен без изменений: " + str(exc))
         return
 
+    data_refreshed = False
     rates = fetch_cbr_rates()
     if rates:
+        data_refreshed = True
         try:
             apply_currency_index(cars, metadata, rates)
         except Exception as exc:
@@ -377,12 +379,18 @@ def main():
     try:
         offers = load_dealer_offers()
         if offers:
-            apply_dealer_prices(cars, offers)
+            changed_prices = apply_dealer_prices(cars, offers)
+            if changed_prices:
+                data_refreshed = True
     except Exception as exc:
         log("Обновление цен по дилерским фидам пропущено: " + str(exc))
 
-    metadata["last_updated"] = datetime.now(timezone.utc).astimezone().strftime("%d.%m.%Y")
-    metadata["last_updated_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if data_refreshed:
+        metadata["last_updated"] = datetime.now(timezone.utc).astimezone().strftime("%d.%m.%Y")
+        metadata["last_updated_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    else:
+        metadata.setdefault("last_updated", "не обновлялось")
+        log("Все источники недоступны: дата актуальности и значения оставлены прежними.")
     metadata.setdefault("source", "CBR FX + optional public dealer XML/YML feeds")
     metadata.setdefault("currency_index", "price exposure 65%; service exposure 30%; weekly caps 15% and 10%")
 

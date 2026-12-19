@@ -1919,7 +1919,12 @@ window.CARS_DATA = [
     "insurance": 15640,
     "energyPrice": 63,
     "kind": "Бензин · кроссовер"
-  }
+  },
+  {"id":"toyota-prius-jdm","name":"Toyota Prius (JDM, правый руль)","brand":"Toyota","year":"2017–2022","price":1850000,"fuel":"hybrid","consumption":4.5,"hp":122,"taxHp":98,"service":32000,"depreciation":0.38,"insurance":12500,"energyPrice":63,"kind":"Гибрид · правый руль","steering":"right"},
+  {"id":"honda-fit-jdm","name":"Honda Fit (JDM, правый руль)","brand":"Honda","year":"2018–2023","price":1450000,"fuel":"hybrid","consumption":4.2,"hp":110,"taxHp":110,"service":28000,"depreciation":0.4,"insurance":9800,"energyPrice":63,"kind":"Гибрид · правый руль","steering":"right"},
+  {"id":"nissan-note-e-power-jdm","name":"Nissan Note e-POWER (JDM, правый руль)","brand":"Nissan","year":"2018–2023","price":1550000,"fuel":"hybrid","consumption":4.5,"hp":109,"taxHp":82,"service":29000,"depreciation":0.4,"insurance":10500,"energyPrice":63,"kind":"Последовательный гибрид · правый руль","steering":"right"},
+  {"id":"toyota-corolla-fielder-jdm","name":"Toyota Corolla Fielder (JDM, правый руль)","brand":"Toyota","year":"2015–2020","price":1350000,"fuel":"hybrid","consumption":4.3,"hp":100,"taxHp":74,"service":28000,"depreciation":0.38,"insurance":9200,"energyPrice":63,"kind":"Гибрид · универсал · правый руль","steering":"right"},
+  {"id":"subaru-levorg-jdm","name":"Subaru Levorg (JDM, правый руль)","brand":"Subaru","year":"2015–2020","price":2100000,"fuel":"petrol","consumption":8.2,"hp":170,"taxHp":170,"service":39000,"depreciation":0.4,"insurance":14200,"energyPrice":63,"kind":"Бензин · правый руль","steering":"right"}
  ];
 
 // Налоговая мощность хранится отдельно от пиковой. Значения по умолчанию требуют сверки с регистрационными документами конкретной модификации.

@@ -11,7 +11,15 @@ function clone(v){return JSON.parse(JSON.stringify(v))}
 function carById(id){return cars.find(c=>c.id===id)}
 function makeDefault(id){return clone(carById(id)||cars[0])}
 function filteredCars(i){const q=$("#car"+(i+1)+"Search").value.trim().toLocaleLowerCase("ru");return cars.filter(c=>!q||(c.name+" "+c.year+" "+c.kind).toLocaleLowerCase("ru").includes(q))}
-function fillSelect(i){const sel=$("#car"+(i+1)+"Select"),current=state.cars[i]?.id;const list=filteredCars(i);sel.innerHTML=list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name+" · "+c.year+" · "+money(c.price))+"</option>").join("");if(list.some(c=>c.id===current))sel.value=current;else if(list.length){sel.value=list[0].id;state.cars[i]=makeDefault(list[0].id)}else sel.innerHTML='<option value="">Ничего не найдено</option>';preview(i)}
+function fillSelect(i){
+ const sel=$("#car"+(i+1)+"Select"),current=state.cars[i]?.id,list=filteredCars(i);
+ sel.innerHTML=list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name+" · "+c.year+" · "+money(c.price))+'</option>').join("");
+ if(list.some(c=>c.id===current))sel.value=current;
+ else if(String(current||"").startsWith("custom-")){sel.insertAdjacentHTML("beforeend",'<option value="'+esc(current)+'">'+esc(state.cars[i].name)+" · свои данные</option>");sel.value=current}
+ else if(list.length){sel.value=list[0].id;state.cars[i]=makeDefault(list[0].id)}
+ else sel.innerHTML='<option value="">Ничего не найдено</option>';
+ preview(i);
+}
 function fillSelects(){[0,1].forEach(fillSelect)}
 function preview(i){const c=state.cars[i];if(!c)return;$("#car"+(i+1)+"Preview").innerHTML="<strong>"+esc(c.name)+"</strong>"+esc(c.year+" · "+c.kind)+"<br>"+money(c.price)+" · "+c.hp+" л.с. · "+number(c.consumption)+" "+(c.fuel==="electric"?"кВт·ч":"л")+"/100 км"}
 function chooseCar(i,id){if(!carById(id))return;state.cars[i]=makeDefault(id);preview(i)}
@@ -86,7 +94,7 @@ function drawShareCard(){
 }
 function wrap(ctx,text,x,y,maxWidth,lineHeight,maxLines){const words=String(text).split(/\s+/);let line="",lines=0;for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight;lines++;if(lines>=maxLines-1)break}else line=test}if(line){let out=line;while(ctx.measureText(out).width>maxWidth&&out.length>3)out=out.slice(0,-2)+"…";ctx.fillText(out,x,y)}}
 function downloadCard(){if(!state.results)return;drawShareCard();const link=document.createElement("a");link.download="avtoduel-result.png";link.href=$("#shareCanvas").toDataURL("image/png");link.click()}
-function makeCustom(i){readForms();const c=state.cars[i];const name=prompt("Как назвать автомобиль?",c.name);if(name!==null){c.name=name.trim()||"Мой автомобиль";c.id="custom-"+(i+1);renderForms();preview(i)}}
+function makeCustom(i){readForms();const c=state.cars[i];const name=prompt("Как назвать автомобиль?",c.name);if(name!==null){c.name=name.trim()||"Мой автомобиль";c.id="custom-"+(i+1);$("#car"+(i+1)+"Search").value="";fillSelect(i);renderForms();showStep(2)}}
 function bind(){
  [0,1].forEach(i=>{$("#car"+(i+1)+"Search").addEventListener("input",()=>fillSelect(i));$("#car"+(i+1)+"Select").addEventListener("change",e=>chooseCar(i,e.target.value))});
  $$("[data-preset]").forEach(b=>b.addEventListener("click",()=>usePreset(b.dataset.preset)));

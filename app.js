@@ -14,17 +14,17 @@ const TAX_REGIONS={
  rf:{name:"Средний по РФ",rates:[12,25,50,75,150],kt:1.0},
  moscow:{name:"Москва",rates:[14,31,35,50,75,75,150],kt:1.8},
  spb:{name:"Санкт-Петербург",rates:[24,35,50,75,150],kt:1.64},
- irkutsk:{name:"Иркутская область",young:[10.5,14.5,35,52.5,105],old:[6.5,9.5,30.5,46,92.5],kt:0.9},
- primorye:{name:"Приморский край",young:[18,26,42,75,150],middle:[8.4,15.6,28,45,112.5],old:[6,9.1,14,18,45],kt:1.0},
- novosibirsk:{name:"Новосибирская область",rates:[12,18,50,75,150],kt:1.0},
- krasnodar:{name:"Краснодарский край",rates:[12,25,50,75,150],kt:1.16},
- sverdlovsk:{name:"Свердловская область",rates:[10.4,14.6,35.4,53.7,107.3],kt:1.0},
- tatarstan:{name:"Республика Татарстан",rates:[10,35,50,75,150],kt:1.2}
+ irkutsk:{name:"Иркутская область",young:[10.5,14.5,35,52.5,105],old:[6.5,9.5,30.5,46,92.5],kt:1.49},
+ primorye:{name:"Приморский край",young:[18,26,42,75,150],middle:[8.4,15.6,28,45,112.5],old:[6,9.1,14,18,45],kt:1.36},
+ novosibirsk:{name:"Новосибирская область",rates:[12,18,50,75,150],kt:2.34},
+ krasnodar:{name:"Краснодарский край",rates:[12,25,50,75,150],kt:1.56},
+ sverdlovsk:{name:"Свердловская область",rates:[10.4,14.6,35.4,53.7,107.3],kt:1.64},
+ tatarstan:{name:"Республика Татарстан",rates:[10,35,50,75,150],kt:1.7}
 };
 const DRIVER_PROFILES={
- novice:{label:"Новичок",kbm:1.17,kvs:1.87},
+ novice:{label:"Новичок",kbm:1.17,kvs:2.27},
  experienced:{label:"Опытный водитель",kbm:0.91,kvs:1.0},
- discount:{label:"Максимальная скидка",kbm:0.46,kvs:0.96}
+ discount:{label:"Максимальная скидка",kbm:0.46,kvs:0.83}
 };
 function normalizeCar(c){const x={...c};x.taxHp=Number(x.taxHp)||Number(x.hp)||0;x.steering=x.steering||"left";return x}
 function notify(msg){const el=$("#toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}

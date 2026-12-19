@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <meta name="description" content="АвтоДуэль — сравните реальную стоимость владения двумя автомобилями в России: топливо, кредит, налог, ОСАГО, ТО и потеря стоимости.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="АвтоДуэль — сколько на самом деле стоит автомобиль?">
+  <meta property="og:description" content="Сравните два автомобиля и узнайте, кто дешевле в содержании за 1, 3 или 5 лет.">
+  <meta property="og:locale" content="ru_RU">
+  <title>АвтоДуэль — калькулятор стоимости владения автомобилем</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="cars-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="АвтоДуэль — главная"><span class="brand-mark">A<span>↔</span></span><span>АВТО<span class="brand-accent">ДУЭЛЬ</span><small>ЧЕСТНОЕ СРАВНЕНИЕ ВЛАДЕНИЯ</small></span></a>
+    <div class="topbar-right"><span class="local-badge"><i></i> Расчёт на вашем устройстве</span><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">☼</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> НЕ ЦЕНА ПОКУПКИ. ЦЕНА ВЛАДЕНИЯ.</div>
+      <h1>Два автомобиля.<br><span>Один честный победитель.</span></h1>
+      <p class="hero-copy">Сравните расходы на топливо, кредит, налоги, обслуживание и потерю стоимости. Узнайте, какой автомобиль действительно выгоднее.</p>
+      <div class="hero-stats"><div><b>1–5 лет</b><span>период сравнения</span></div><div><b>18 моделей</b><span>в каталоге</span></div><div><b>0 ₽</b><span>за использование</span></div></div>
+    </section>
+
+    <nav class="stepper" aria-label="Этапы расчёта">
+      <div class="step active" data-step-indicator="1"><span>01</span><b>Выбор авто</b></div><div class="step-line"></div>
+      <div class="step" data-step-indicator="2"><span>02</span><b>Параметры</b></div><div class="step-line"></div>
+      <div class="step" data-step-indicator="3"><span>03</span><b>Вердикт</b></div>
+    </nav>
+
+    <section class="screen active" id="screen1">
+      <div class="section-heading"><div><div class="eyebrow">СТАРТ ДУЭЛИ</div><h2>Кого выставим на старт?</h2><p>Выберите готовый сценарий или соберите свою пару.</p></div><span class="section-count">ШАГ 1 / 3</span></div>
+      <div class="preset-grid">
+        <button class="preset-card" data-preset="jolion-rav4"><span class="preset-icon">⚡</span><span class="preset-tag">ПОПУЛЯРНЫЙ СПОР</span><b>Новый Jolion<br>vs б/у RAV4</b><small>Китайский кроссовер против японской классики</small><span class="preset-arrow">↗</span></button>
+        <button class="preset-card" data-preset="petrol-hybrid"><span class="preset-icon">♻</span><span class="preset-tag">РАСХОДЫ НА ТОПЛИВО</span><b>Бензин<br>vs гибрид</b><small>Сравним ежедневные затраты на энергию</small><span class="preset-arrow">↗</span></button>
+        <button class="preset-card" data-preset="vesta-rio"><span class="preset-icon">🏁</span><span class="preset-tag">БЮДЖЕТНЫЙ КЛАСС</span><b>Новая Vesta<br>vs б/у Rio</b><small>Новое российское авто против проверенного б/у</small><span class="preset-arrow">↗</span></button>
+      </div>
+      <div class="duel-selectors">
+        <article class="car-picker"><div class="picker-top"><span class="car-number">01</span><span class="picker-label">ПЕРВЫЙ УЧАСТНИК</span></div><h3>Автомобиль №1</h3><label for="car1Select">Модель из каталога</label><select id="car1Select"></select><div class="car-preview" id="car1Preview"></div><button class="text-button" id="custom1">＋ Ввести свой автомобиль</button></article>
+        <div class="versus">VS</div>
+        <article class="car-picker"><div class="picker-top"><span class="car-number second">02</span><span class="picker-label">ВТОРОЙ УЧАСТНИК</span></div><h3>Автомобиль №2</h3><label for="car2Select">Модель из каталога</label><select id="car2Select"></select><div class="car-preview" id="car2Preview"></div><button class="text-button" id="custom2">＋ Ввести свой автомобиль</button></article>
+      </div>
+      <div class="screen-actions"><span class="muted-note">Все цены и характеристики можно изменить на следующем шаге.</span><button class="primary-button" id="toStep2">Настроить дуэль <span>→</span></button></div>
+    </section>
+
+    <section class="screen" id="screen2">
+      <div class="section-heading"><div><div class="eyebrow">НАСТРОЙКА РАСХОДОВ</div><h2>Считаем по твоим условиям</h2><p>Укажи параметры эксплуатации — калькулятор пересчитает обе машины.</p></div><span class="section-count">ШАГ 2 / 3</span></div>
+      <div class="ownership-settings">
+        <div><label for="years">Срок владения</label><select id="years"><option value="1">1 год</option><option value="3" selected>3 года</option><option value="5">5 лет</option></select></div>
+        <div><label for="mileage">Пробег в год, км</label><input id="mileage" type="number" min="1000" max="100000" step="1000" value="15000"></div>
+        <div><label for="fuelPrice">Цена топлива / энергии</label><div class="input-with-unit"><input id="fuelPrice" type="number" min="0" step="0.1" value="62"><span id="fuelUnit">₽/л</span></div></div>
+      </div>
+      <div class="cars-form-grid">
+        <article class="edit-card"><div class="edit-card-head"><span class="car-number">01</span><div><span class="picker-label">ПЕРВЫЙ УЧАСТНИК</span><h3 id="formTitle1">Автомобиль №1</h3></div></div><div id="form1" class="car-form"></div></article>
+        <article class="edit-card"><div class="edit-card-head"><span class="car-number second">02</span><div><span class="picker-label">ВТОРОЙ УЧАСТНИК</span><h3 id="formTitle2">Автомобиль №2</h3></div></div><div id="form2" class="car-form"></div></article>
+      </div>
+      <div class="assumption-note"><b>Важно о точности.</b> Налог, ОСАГО, ТО и остаточная стоимость — ориентировочные оценки. Реальные суммы зависят от региона, водителя, комплектации, состояния машины и тарифов. Перед покупкой уточняйте их отдельно.</div>
+      <div class="screen-actions"><button class="secondary-button" id="backTo1">← Назад</button><button class="primary-button" id="calculate">Рассчитать дуэль <span>→</span></button></div>
+    </section>
+
+    <section class="screen" id="screen3">
+      <div class="result-header"><div><div class="eyebrow">ФИНИШНАЯ ПРЯМАЯ</div><h2>Вердикт дуэли</h2><p>Сколько денег останется у владельца за выбранный период.</p></div><span class="section-count">ШАГ 3 / 3</span></div>
+      <div class="winner-banner" id="winnerBanner"></div>
+      <div class="result-cars" id="resultCars"></div>
+      <div class="chart-card"><div class="chart-heading"><div><span class="picker-label">СТРУКТУРА ВЛАДЕНИЯ</span><h3>Из чего складываются расходы</h3></div><span class="chart-period" id="chartPeriod">3 ГОДА</span></div><div id="costBars" class="cost-bars"></div><div class="chart-legend"><span><i class="legend-dot fuel"></i>Энергия</span><span><i class="legend-dot tax"></i>Налог</span><span><i class="legend-dot insurance"></i>ОСАГО</span><span><i class="legend-dot service"></i>ТО</span><span><i class="legend-dot credit"></i>Кредит</span><span><i class="legend-dot depreciation"></i>Потеря цены</span></div></div>
+      <div class="result-details" id="resultDetails"></div>
+      <div class="share-card"><div><span class="picker-label">ПОДЕЛИСЬ РЕЗУЛЬТАТОМ</span><h3>Пусть друзья решат, кто прав</h3><p>Ссылка сохранит все параметры расчёта. А картинку можно отправить в Telegram, VK или автоклуб.</p></div><div class="share-actions"><button class="primary-button" id="copyLink">⧉ Скопировать ссылку</button><button class="secondary-button" id="downloadCard">↓ Скачать карточку 1080×1080</button></div><canvas id="shareCanvas" width="1080" height="1080" aria-label="Карточка результата АвтоДуэль" hidden></canvas></div>
+      <div class="offers-grid"><a class="offer-card" href="https://www.banki.ru/insurance/" target="_blank" rel="noopener"><span>🛡</span><b>Рассчитать ОСАГО</b><small>Сравнить предложения страховых</small><i>↗</i></a><a class="offer-card" href="https://гибдд.рф/check/auto" target="_blank" rel="noopener"><span>🔎</span><b>Проверить авто по VIN</b><small>Официальная проверка истории</small><i>↗</i></a><a class="offer-card" href="https://www.banki.ru/products/autocredits/" target="_blank" rel="noopener"><span>💳</span><b>Подобрать автокредит</b><small>Изучить кредитные предложения</small><i>↗</i></a></div>
+      <div class="screen-actions"><button class="secondary-button" id="editDuel">← Изменить параметры</button><button class="primary-button" id="newDuel">Новая дуэль ↻</button></div>
+      <p class="disclaimer">АвтоДуэль — информационный калькулятор, а не финансовая рекомендация. Цены и коэффициенты ориентировочные, не являются публичной офертой. Фактическая стоимость владения может отличаться.</p>
+    </section>
+  </main>
+  <footer><span>© 2026 АВТОДУЭЛЬ</span><span>Сделано для разумного выбора автомобиля</span><a href="#top" id="toTop">НАВЕРХ ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -37,3 +37,8 @@ jobs:
           git add cars-data.js
           git commit -m "Автоматическое обновление каталога автомобилей"
           git push origin HEAD:main
+          # Push от GITHUB_TOKEN не запускает обычные push-workflows.
+          # Явно запускаем публикацию Pages после успешного обновления данных.
+          gh workflow run deploy-pages.yml --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

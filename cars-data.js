@@ -1,7 +1,7 @@
 /* Ориентировочные расчётные значения. Фактические цены, обслуживание и амортизация зависят от поколения, комплектации, региона, пробега и состояния конкретного экземпляра. Расход электромобилей указан в кВт·ч/100 км, остальных автомобилей — в л/100 км. */
 window.CARS_DATA = [
   {
-    "id": "lada-vesta-ng-0",
+    "id": "lada-vesta-ng",
     "name": "LADA Vesta NG",
     "brand": "LADA",
     "year": "2023–2026",
@@ -16,7 +16,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "lada-granta-1",
+    "id": "lada-granta",
     "name": "LADA Granta",
     "brand": "LADA",
     "year": "2023–2026",
@@ -31,7 +31,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "lada-largus-2",
+    "id": "lada-largus",
     "name": "LADA Largus",
     "brand": "LADA",
     "year": "2023–2026",
@@ -46,7 +46,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "lada-niva-travel-3",
+    "id": "lada-niva-travel",
     "name": "LADA Niva Travel",
     "brand": "LADA",
     "year": "2023–2026",
@@ -61,7 +61,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "lada-niva-legend-4",
+    "id": "lada-niva-legend",
     "name": "LADA Niva Legend",
     "brand": "LADA",
     "year": "2023–2026",
@@ -76,7 +76,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "lada-aura-5",
+    "id": "lada-aura",
     "name": "LADA Aura",
     "brand": "LADA",
     "year": "2023–2026",
@@ -91,7 +91,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "lada-iskra-6",
+    "id": "lada-iskra",
     "name": "LADA Iskra",
     "brand": "LADA",
     "year": "2023–2026",
@@ -106,7 +106,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "3-7",
+    "id": "moskvich-3",
     "name": "Москвич 3",
     "brand": "Москвич",
     "year": "2023–2026",
@@ -121,7 +121,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "3-8",
+    "id": "moskvich-3e",
     "name": "Москвич 3е",
     "brand": "Москвич",
     "year": "2023–2026",
@@ -136,7 +136,7 @@ window.CARS_DATA = [
     "kind": "Электро · автомобиль"
   },
   {
-    "id": "6-9",
+    "id": "moskvich-6",
     "name": "Москвич 6",
     "brand": "Москвич",
     "year": "2023–2026",
@@ -151,7 +151,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "-10",
+    "id": "uaz-patriot",
     "name": "УАЗ Патриот",
     "brand": "УАЗ",
     "year": "2023–2026",
@@ -166,7 +166,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "evolute-i-pro-11",
+    "id": "evolute-i-pro",
     "name": "Evolute i-PRO",
     "brand": "Evolute",
     "year": "2023–2026",
@@ -181,7 +181,7 @@ window.CARS_DATA = [
     "kind": "Электро · автомобиль"
   },
   {
-    "id": "evolute-i-joy-12",
+    "id": "evolute-i-joy",
     "name": "Evolute i-JOY",
     "brand": "Evolute",
     "year": "2023–2026",
@@ -196,7 +196,7 @@ window.CARS_DATA = [
     "kind": "Электро · автомобиль"
   },
   {
-    "id": "evolute-i-sky-13",
+    "id": "evolute-i-sky",
     "name": "Evolute i-SKY",
     "brand": "Evolute",
     "year": "2023–2026",
@@ -211,7 +211,7 @@ window.CARS_DATA = [
     "kind": "Электро · автомобиль"
   },
   {
-    "id": "evolute-i-space-14",
+    "id": "evolute-i-space",
     "name": "Evolute i-SPACE",
     "brand": "Evolute",
     "year": "2023–2026",
@@ -226,7 +226,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · автомобиль"
   },
   {
-    "id": "sollers-argo-15",
+    "id": "sollers-argo",
     "name": "Sollers Argo",
     "brand": "Sollers",
     "year": "2023–2026",
@@ -241,7 +241,7 @@ window.CARS_DATA = [
     "kind": "Дизель · автомобиль"
   },
   {
-    "id": "sollers-atlant-16",
+    "id": "sollers-atlant",
     "name": "Sollers Atlant",
     "brand": "Sollers",
     "year": "2023–2026",
@@ -256,7 +256,7 @@ window.CARS_DATA = [
     "kind": "Дизель · автомобиль"
   },
   {
-    "id": "a5-17",
+    "id": "amberavto-a5",
     "name": "Амберавто A5",
     "brand": "Амберавто",
     "year": "2023–2026",
@@ -271,7 +271,7 @@ window.CARS_DATA = [
     "kind": "Электро · автомобиль"
   },
   {
-    "id": "haval-jolion-18",
+    "id": "haval-jolion",
     "name": "Haval Jolion",
     "brand": "Haval",
     "year": "2023–2026",
@@ -286,7 +286,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "haval-m6-19",
+    "id": "haval-m6",
     "name": "Haval M6",
     "brand": "Haval",
     "year": "2023–2026",
@@ -301,7 +301,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "haval-f7-20",
+    "id": "haval-f7",
     "name": "Haval F7",
     "brand": "Haval",
     "year": "2023–2026",
@@ -316,7 +316,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "haval-f7x-21",
+    "id": "haval-f7x",
     "name": "Haval F7x",
     "brand": "Haval",
     "year": "2023–2026",
@@ -331,7 +331,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "haval-dargo-22",
+    "id": "haval-dargo",
     "name": "Haval Dargo",
     "brand": "Haval",
     "year": "2023–2026",
@@ -346,7 +346,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "haval-h3-23",
+    "id": "haval-h3",
     "name": "Haval H3",
     "brand": "Haval",
     "year": "2023–2026",
@@ -361,7 +361,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "haval-h9-24",
+    "id": "haval-h9",
     "name": "Haval H9",
     "brand": "Haval",
     "year": "2023–2026",
@@ -376,7 +376,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "geely-coolray-25",
+    "id": "geely-coolray",
     "name": "Geely Coolray",
     "brand": "Geely",
     "year": "2023–2026",
@@ -391,7 +391,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "geely-atlas-26",
+    "id": "geely-atlas",
     "name": "Geely Atlas",
     "brand": "Geely",
     "year": "2023–2026",
@@ -406,7 +406,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "geely-atlas-pro-27",
+    "id": "geely-atlas-pro",
     "name": "Geely Atlas Pro",
     "brand": "Geely",
     "year": "2023–2026",
@@ -421,7 +421,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · кроссовер"
   },
   {
-    "id": "geely-monjaro-28",
+    "id": "geely-monjaro",
     "name": "Geely Monjaro",
     "brand": "Geely",
     "year": "2023–2026",
@@ -436,7 +436,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "geely-tugella-29",
+    "id": "geely-tugella",
     "name": "Geely Tugella",
     "brand": "Geely",
     "year": "2023–2026",
@@ -451,7 +451,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "geely-okavango-30",
+    "id": "geely-okavango",
     "name": "Geely Okavango",
     "brand": "Geely",
     "year": "2023–2026",
@@ -466,7 +466,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "geely-emgrand-31",
+    "id": "geely-emgrand",
     "name": "Geely Emgrand",
     "brand": "Geely",
     "year": "2023–2026",
@@ -481,7 +481,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "belgee-x50-32",
+    "id": "belgee-x50",
     "name": "Belgee X50",
     "brand": "Belgee",
     "year": "2023–2026",
@@ -496,7 +496,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "belgee-x70-33",
+    "id": "belgee-x70",
     "name": "Belgee X70",
     "brand": "Belgee",
     "year": "2023–2026",
@@ -511,7 +511,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "belgee-s50-34",
+    "id": "belgee-s50",
     "name": "Belgee S50",
     "brand": "Belgee",
     "year": "2023–2026",
@@ -526,7 +526,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "chery-tiggo-4-pro-35",
+    "id": "chery-tiggo-4-pro",
     "name": "Chery Tiggo 4 Pro",
     "brand": "Chery",
     "year": "2023–2026",
@@ -541,7 +541,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "chery-tiggo-7-pro-max-36",
+    "id": "chery-tiggo-7-pro-max",
     "name": "Chery Tiggo 7 Pro Max",
     "brand": "Chery",
     "year": "2023–2026",
@@ -556,7 +556,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "chery-tiggo-8-pro-max-37",
+    "id": "chery-tiggo-8-pro-max",
     "name": "Chery Tiggo 8 Pro Max",
     "brand": "Chery",
     "year": "2023–2026",
@@ -571,7 +571,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "chery-arrizo-8-38",
+    "id": "chery-arrizo-8",
     "name": "Chery Arrizo 8",
     "brand": "Chery",
     "year": "2023–2026",
@@ -586,7 +586,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "omoda-c5-39",
+    "id": "omoda-c5",
     "name": "Omoda C5",
     "brand": "Omoda",
     "year": "2023–2026",
@@ -601,7 +601,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "omoda-s5-40",
+    "id": "omoda-s5",
     "name": "Omoda S5",
     "brand": "Omoda",
     "year": "2023–2026",
@@ -616,7 +616,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "jaecoo-j7-41",
+    "id": "jaecoo-j7",
     "name": "Jaecoo J7",
     "brand": "Jaecoo",
     "year": "2023–2026",
@@ -631,7 +631,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "jaecoo-j8-42",
+    "id": "jaecoo-j8",
     "name": "Jaecoo J8",
     "brand": "Jaecoo",
     "year": "2023–2026",
@@ -646,7 +646,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "exeed-lx-43",
+    "id": "exeed-lx",
     "name": "Exeed LX",
     "brand": "Exeed",
     "year": "2023–2026",
@@ -661,7 +661,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "exeed-txl-44",
+    "id": "exeed-txl",
     "name": "Exeed TXL",
     "brand": "Exeed",
     "year": "2023–2026",
@@ -676,7 +676,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "exeed-vx-45",
+    "id": "exeed-vx",
     "name": "Exeed VX",
     "brand": "Exeed",
     "year": "2023–2026",
@@ -691,7 +691,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "exeed-rx-46",
+    "id": "exeed-rx",
     "name": "Exeed RX",
     "brand": "Exeed",
     "year": "2023–2026",
@@ -706,7 +706,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "tank-300-47",
+    "id": "tank-300",
     "name": "Tank 300",
     "brand": "Tank",
     "year": "2023–2026",
@@ -721,7 +721,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "tank-500-48",
+    "id": "tank-500",
     "name": "Tank 500",
     "brand": "Tank",
     "year": "2023–2026",
@@ -736,7 +736,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "changan-cs35-plus-49",
+    "id": "changan-cs35-plus",
     "name": "Changan CS35 Plus",
     "brand": "Changan",
     "year": "2023–2026",
@@ -751,7 +751,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "changan-cs55-plus-50",
+    "id": "changan-cs55-plus",
     "name": "Changan CS55 Plus",
     "brand": "Changan",
     "year": "2023–2026",
@@ -766,7 +766,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "changan-uni-k-51",
+    "id": "changan-uni-k",
     "name": "Changan UNI-K",
     "brand": "Changan",
     "year": "2023–2026",
@@ -781,7 +781,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "changan-uni-v-52",
+    "id": "changan-uni-v",
     "name": "Changan UNI-V",
     "brand": "Changan",
     "year": "2023–2026",
@@ -796,7 +796,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "jetour-dashing-53",
+    "id": "jetour-dashing",
     "name": "Jetour Dashing",
     "brand": "Jetour",
     "year": "2023–2026",
@@ -811,7 +811,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "jetour-t2-54",
+    "id": "jetour-t2",
     "name": "Jetour T2",
     "brand": "Jetour",
     "year": "2023–2026",
@@ -826,7 +826,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "voyah-free-55",
+    "id": "voyah-free",
     "name": "Voyah Free",
     "brand": "Voyah",
     "year": "2023–2026",
@@ -841,7 +841,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · кроссовер"
   },
   {
-    "id": "voyah-dream-56",
+    "id": "voyah-dream",
     "name": "Voyah Dream",
     "brand": "Voyah",
     "year": "2023–2026",
@@ -856,7 +856,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · автомобиль"
   },
   {
-    "id": "li-auto-l7-57",
+    "id": "li-auto-l7",
     "name": "Li Auto L7",
     "brand": "Li Auto",
     "year": "2023–2026",
@@ -871,7 +871,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · кроссовер"
   },
   {
-    "id": "li-auto-l9-58",
+    "id": "li-auto-l9",
     "name": "Li Auto L9",
     "brand": "Li Auto",
     "year": "2023–2026",
@@ -886,7 +886,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · кроссовер"
   },
   {
-    "id": "tenet-t7-59",
+    "id": "tenet-t7",
     "name": "Tenet T7",
     "brand": "Tenet",
     "year": "2023–2026",
@@ -901,7 +901,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "tenet-t8-60",
+    "id": "tenet-t8",
     "name": "Tenet T8",
     "brand": "Tenet",
     "year": "2023–2026",
@@ -916,7 +916,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "kia-rio-61",
+    "id": "kia-rio",
     "name": "Kia Rio",
     "brand": "Kia",
     "year": "2018–2023",
@@ -931,7 +931,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "kia-cerato-62",
+    "id": "kia-cerato",
     "name": "Kia Cerato",
     "brand": "Kia",
     "year": "2018–2023",
@@ -946,7 +946,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "kia-k5-63",
+    "id": "kia-k5",
     "name": "Kia K5",
     "brand": "Kia",
     "year": "2018–2023",
@@ -961,7 +961,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "kia-sportage-64",
+    "id": "kia-sportage",
     "name": "Kia Sportage",
     "brand": "Kia",
     "year": "2018–2023",
@@ -976,7 +976,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "kia-sorento-65",
+    "id": "kia-sorento",
     "name": "Kia Sorento",
     "brand": "Kia",
     "year": "2018–2023",
@@ -991,7 +991,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "kia-seltos-66",
+    "id": "kia-seltos",
     "name": "Kia Seltos",
     "brand": "Kia",
     "year": "2018–2023",
@@ -1006,7 +1006,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "kia-soul-67",
+    "id": "kia-soul",
     "name": "Kia Soul",
     "brand": "Kia",
     "year": "2018–2023",
@@ -1021,7 +1021,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "hyundai-solaris-68",
+    "id": "hyundai-solaris",
     "name": "Hyundai Solaris",
     "brand": "Hyundai",
     "year": "2018–2023",
@@ -1036,7 +1036,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "hyundai-elantra-69",
+    "id": "hyundai-elantra",
     "name": "Hyundai Elantra",
     "brand": "Hyundai",
     "year": "2018–2023",
@@ -1051,7 +1051,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "hyundai-sonata-70",
+    "id": "hyundai-sonata",
     "name": "Hyundai Sonata",
     "brand": "Hyundai",
     "year": "2018–2023",
@@ -1066,7 +1066,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "hyundai-creta-71",
+    "id": "hyundai-creta",
     "name": "Hyundai Creta",
     "brand": "Hyundai",
     "year": "2018–2023",
@@ -1081,7 +1081,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "hyundai-tucson-72",
+    "id": "hyundai-tucson",
     "name": "Hyundai Tucson",
     "brand": "Hyundai",
     "year": "2018–2023",
@@ -1096,7 +1096,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "hyundai-santa-fe-73",
+    "id": "hyundai-santa-fe",
     "name": "Hyundai Santa Fe",
     "brand": "Hyundai",
     "year": "2018–2023",
@@ -1111,7 +1111,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "volkswagen-polo-74",
+    "id": "volkswagen-polo",
     "name": "Volkswagen Polo",
     "brand": "Volkswagen",
     "year": "2018–2023",
@@ -1126,7 +1126,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "volkswagen-jetta-75",
+    "id": "volkswagen-jetta",
     "name": "Volkswagen Jetta",
     "brand": "Volkswagen",
     "year": "2018–2023",
@@ -1141,7 +1141,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "volkswagen-tiguan-76",
+    "id": "volkswagen-tiguan",
     "name": "Volkswagen Tiguan",
     "brand": "Volkswagen",
     "year": "2018–2023",
@@ -1156,7 +1156,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "volkswagen-passat-77",
+    "id": "volkswagen-passat",
     "name": "Volkswagen Passat",
     "brand": "Volkswagen",
     "year": "2018–2023",
@@ -1171,7 +1171,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "volkswagen-touareg-78",
+    "id": "volkswagen-touareg",
     "name": "Volkswagen Touareg",
     "brand": "Volkswagen",
     "year": "2018–2023",
@@ -1186,7 +1186,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "skoda-rapid-79",
+    "id": "skoda-rapid",
     "name": "Skoda Rapid",
     "brand": "Skoda",
     "year": "2018–2023",
@@ -1201,7 +1201,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "skoda-octavia-80",
+    "id": "skoda-octavia",
     "name": "Skoda Octavia",
     "brand": "Skoda",
     "year": "2018–2023",
@@ -1216,7 +1216,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "skoda-kodiaq-81",
+    "id": "skoda-kodiaq",
     "name": "Skoda Kodiaq",
     "brand": "Skoda",
     "year": "2018–2023",
@@ -1231,7 +1231,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "skoda-karoq-82",
+    "id": "skoda-karoq",
     "name": "Skoda Karoq",
     "brand": "Skoda",
     "year": "2018–2023",
@@ -1246,7 +1246,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "renault-logan-83",
+    "id": "renault-logan",
     "name": "Renault Logan",
     "brand": "Renault",
     "year": "2018–2023",
@@ -1261,7 +1261,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "renault-sandero-84",
+    "id": "renault-sandero",
     "name": "Renault Sandero",
     "brand": "Renault",
     "year": "2018–2023",
@@ -1276,7 +1276,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "renault-duster-85",
+    "id": "renault-duster",
     "name": "Renault Duster",
     "brand": "Renault",
     "year": "2018–2023",
@@ -1291,7 +1291,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "renault-kaptur-86",
+    "id": "renault-kaptur",
     "name": "Renault Kaptur",
     "brand": "Renault",
     "year": "2018–2023",
@@ -1306,7 +1306,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "renault-arkana-87",
+    "id": "renault-arkana",
     "name": "Renault Arkana",
     "brand": "Renault",
     "year": "2018–2023",
@@ -1321,7 +1321,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "bmw-3-series-88",
+    "id": "bmw-3-series",
     "name": "BMW 3 Series",
     "brand": "BMW",
     "year": "2018–2023",
@@ -1336,7 +1336,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "bmw-5-series-89",
+    "id": "bmw-5-series",
     "name": "BMW 5 Series",
     "brand": "BMW",
     "year": "2018–2023",
@@ -1351,7 +1351,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "bmw-x3-90",
+    "id": "bmw-x3",
     "name": "BMW X3",
     "brand": "BMW",
     "year": "2018–2023",
@@ -1366,7 +1366,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "bmw-x5-91",
+    "id": "bmw-x5",
     "name": "BMW X5",
     "brand": "BMW",
     "year": "2018–2023",
@@ -1381,7 +1381,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "mercedes-benz-c-class-92",
+    "id": "mercedes-benz-c-class",
     "name": "Mercedes-Benz C-Class",
     "brand": "Mercedes-Benz",
     "year": "2018–2023",
@@ -1396,7 +1396,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "mercedes-benz-e-class-93",
+    "id": "mercedes-benz-e-class",
     "name": "Mercedes-Benz E-Class",
     "brand": "Mercedes-Benz",
     "year": "2018–2023",
@@ -1411,7 +1411,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "mercedes-benz-glc-94",
+    "id": "mercedes-benz-glc",
     "name": "Mercedes-Benz GLC",
     "brand": "Mercedes-Benz",
     "year": "2018–2023",
@@ -1426,7 +1426,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "audi-a4-95",
+    "id": "audi-a4",
     "name": "Audi A4",
     "brand": "Audi",
     "year": "2018–2023",
@@ -1441,7 +1441,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "audi-a6-96",
+    "id": "audi-a6",
     "name": "Audi A6",
     "brand": "Audi",
     "year": "2018–2023",
@@ -1456,7 +1456,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "audi-q5-97",
+    "id": "audi-q5",
     "name": "Audi Q5",
     "brand": "Audi",
     "year": "2018–2023",
@@ -1471,7 +1471,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "toyota-camry-98",
+    "id": "toyota-camry",
     "name": "Toyota Camry",
     "brand": "Toyota",
     "year": "2018–2023",
@@ -1486,7 +1486,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "toyota-rav4-99",
+    "id": "toyota-rav4",
     "name": "Toyota RAV4",
     "brand": "Toyota",
     "year": "2018–2023",
@@ -1501,7 +1501,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "toyota-corolla-100",
+    "id": "toyota-corolla",
     "name": "Toyota Corolla",
     "brand": "Toyota",
     "year": "2018–2023",
@@ -1516,7 +1516,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "toyota-land-cruiser-prado-101",
+    "id": "toyota-land-cruiser-prado",
     "name": "Toyota Land Cruiser Prado",
     "brand": "Toyota",
     "year": "2018–2023",
@@ -1531,7 +1531,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "toyota-land-cruiser-200-102",
+    "id": "toyota-land-cruiser-200",
     "name": "Toyota Land Cruiser 200",
     "brand": "Toyota",
     "year": "2018–2023",
@@ -1546,7 +1546,7 @@ window.CARS_DATA = [
     "kind": "Дизель · кроссовер"
   },
   {
-    "id": "toyota-land-cruiser-300-103",
+    "id": "toyota-land-cruiser-300",
     "name": "Toyota Land Cruiser 300",
     "brand": "Toyota",
     "year": "2018–2023",
@@ -1561,7 +1561,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "toyota-prius-104",
+    "id": "toyota-prius",
     "name": "Toyota Prius",
     "brand": "Toyota",
     "year": "2018–2023",
@@ -1576,7 +1576,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · автомобиль"
   },
   {
-    "id": "toyota-wish-105",
+    "id": "toyota-wish",
     "name": "Toyota Wish",
     "brand": "Toyota",
     "year": "2018–2023",
@@ -1591,7 +1591,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "toyota-harrier-106",
+    "id": "toyota-harrier",
     "name": "Toyota Harrier",
     "brand": "Toyota",
     "year": "2018–2023",
@@ -1606,7 +1606,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · кроссовер"
   },
   {
-    "id": "toyota-fielder-107",
+    "id": "toyota-fielder",
     "name": "Toyota Fielder",
     "brand": "Toyota",
     "year": "2018–2023",
@@ -1621,7 +1621,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · автомобиль"
   },
   {
-    "id": "toyota-vitz-yaris-108",
+    "id": "toyota-vitz-yaris",
     "name": "Toyota Vitz / Yaris",
     "brand": "Toyota",
     "year": "2018–2023",
@@ -1636,7 +1636,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "honda-cr-v-109",
+    "id": "honda-cr-v",
     "name": "Honda CR-V",
     "brand": "Honda",
     "year": "2018–2023",
@@ -1651,7 +1651,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "honda-civic-110",
+    "id": "honda-civic",
     "name": "Honda Civic",
     "brand": "Honda",
     "year": "2018–2023",
@@ -1666,7 +1666,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "honda-fit-111",
+    "id": "honda-fit",
     "name": "Honda Fit",
     "brand": "Honda",
     "year": "2018–2023",
@@ -1681,7 +1681,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · автомобиль"
   },
   {
-    "id": "honda-freed-112",
+    "id": "honda-freed",
     "name": "Honda Freed",
     "brand": "Honda",
     "year": "2018–2023",
@@ -1696,7 +1696,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · автомобиль"
   },
   {
-    "id": "honda-stepwgn-113",
+    "id": "honda-stepwgn",
     "name": "Honda Stepwgn",
     "brand": "Honda",
     "year": "2018–2023",
@@ -1711,7 +1711,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "honda-vezel-114",
+    "id": "honda-vezel",
     "name": "Honda Vezel",
     "brand": "Honda",
     "year": "2018–2023",
@@ -1726,7 +1726,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · кроссовер"
   },
   {
-    "id": "nissan-qashqai-115",
+    "id": "nissan-qashqai",
     "name": "Nissan Qashqai",
     "brand": "Nissan",
     "year": "2018–2023",
@@ -1741,7 +1741,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "nissan-x-trail-116",
+    "id": "nissan-x-trail",
     "name": "Nissan X-Trail",
     "brand": "Nissan",
     "year": "2018–2023",
@@ -1756,7 +1756,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "nissan-note-117",
+    "id": "nissan-note",
     "name": "Nissan Note",
     "brand": "Nissan",
     "year": "2018–2023",
@@ -1771,7 +1771,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · автомобиль"
   },
   {
-    "id": "nissan-serena-118",
+    "id": "nissan-serena",
     "name": "Nissan Serena",
     "brand": "Nissan",
     "year": "2018–2023",
@@ -1786,7 +1786,7 @@ window.CARS_DATA = [
     "kind": "Гибрид · автомобиль"
   },
   {
-    "id": "nissan-leaf-119",
+    "id": "nissan-leaf",
     "name": "Nissan Leaf",
     "brand": "Nissan",
     "year": "2018–2023",
@@ -1801,7 +1801,7 @@ window.CARS_DATA = [
     "kind": "Электро · автомобиль"
   },
   {
-    "id": "mazda-cx-5-120",
+    "id": "mazda-cx-5",
     "name": "Mazda CX-5",
     "brand": "Mazda",
     "year": "2018–2023",
@@ -1816,7 +1816,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "mazda-mazda-3-121",
+    "id": "mazda-mazda-3",
     "name": "Mazda Mazda 3",
     "brand": "Mazda",
     "year": "2018–2023",
@@ -1831,7 +1831,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "mazda-mazda-6-122",
+    "id": "mazda-mazda-6",
     "name": "Mazda Mazda 6",
     "brand": "Mazda",
     "year": "2018–2023",
@@ -1846,7 +1846,7 @@ window.CARS_DATA = [
     "kind": "Бензин · автомобиль"
   },
   {
-    "id": "mitsubishi-outlander-123",
+    "id": "mitsubishi-outlander",
     "name": "Mitsubishi Outlander",
     "brand": "Mitsubishi",
     "year": "2018–2023",
@@ -1861,7 +1861,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "mitsubishi-asx-124",
+    "id": "mitsubishi-asx",
     "name": "Mitsubishi ASX",
     "brand": "Mitsubishi",
     "year": "2018–2023",
@@ -1876,7 +1876,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "mitsubishi-pajero-sport-125",
+    "id": "mitsubishi-pajero-sport",
     "name": "Mitsubishi Pajero Sport",
     "brand": "Mitsubishi",
     "year": "2018–2023",
@@ -1891,7 +1891,7 @@ window.CARS_DATA = [
     "kind": "Дизель · автомобиль"
   },
   {
-    "id": "subaru-forester-126",
+    "id": "subaru-forester",
     "name": "Subaru Forester",
     "brand": "Subaru",
     "year": "2018–2023",
@@ -1906,7 +1906,7 @@ window.CARS_DATA = [
     "kind": "Бензин · кроссовер"
   },
   {
-    "id": "subaru-xv-crosstrek-127",
+    "id": "subaru-xv-crosstrek",
     "name": "Subaru XV / Crosstrek",
     "brand": "Subaru",
     "year": "2018–2023",

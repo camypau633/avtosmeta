@@ -187,10 +187,11 @@ def weighted_fx_ratio(old_rates, new_rates, currency, exposure):
 
 
 def apply_currency_index(cars, metadata, current_rates):
-    old_rates = metadata.get("base_rates")
+    old_rates = {code: metadata.get("base_rate_" + code) for code in CURRENCY_KEYS}
     if not isinstance(old_rates, dict):
         log("Базовые курсы ещё не сохранены: первая загрузка только фиксирует базу.")
-        metadata["base_rates"] = current_rates
+        for code, value in current_rates.items():
+            metadata["base_rate_" + code] = value
         return
 
     for car in cars:
@@ -221,7 +222,8 @@ def apply_currency_index(cars, metadata, current_rates):
         except (TypeError, ValueError):
             pass
 
-    metadata["base_rates"] = current_rates
+    for code, value in current_rates.items():
+        metadata["base_rate_" + code] = value
     log("Валютная индексация применена с ограничением недельного изменения.")
 
 

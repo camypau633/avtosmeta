@@ -13,7 +13,7 @@ function makeDefault(id){return clone(carById(id)||cars[0])}
 function filteredCars(i){const q=$("#car"+(i+1)+"Search").value.trim().toLocaleLowerCase("ru");return cars.filter(c=>!q||(c.name+" "+(c.brand||"")+" "+c.year+" "+c.kind).toLocaleLowerCase("ru").includes(q)).sort((a,b)=>(a.brand||"").localeCompare(b.brand||"","ru")||a.name.localeCompare(b.name,"ru"))}
 function fillSelect(i){
  const sel=$("#car"+(i+1)+"Select"),current=state.cars[i]?.id,list=filteredCars(i);
- sel.innerHTML=list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name+" · "+c.year+" · "+money(c.price))+'</option>').join("");
+ sel.innerHTML=list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name+" · "+c.year+" · "+c.kind+" · "+money(c.price))+'</option>').join("");
  if(list.some(c=>c.id===current))sel.value=current;
  else if(String(current||"").startsWith("custom-")){sel.insertAdjacentHTML("beforeend",'<option value="'+esc(current)+'">'+esc(state.cars[i].name)+" · свои данные</option>");sel.value=current}
  else if(list.length){sel.value=list[0].id;state.cars[i]=makeDefault(list[0].id)}

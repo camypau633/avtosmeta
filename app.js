@@ -8,7 +8,7 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const cars = window.CARS_DATA || [];
 const fuelNames = {petrol:"Бензин",diesel:"Дизель",hybrid:"Гибрид",electric:"Электро"};
 const energyUnits = {petrol:"₽/л",diesel:"₽/л",hybrid:"₽/л",electric:"₽/кВт·ч"};
-const defaults = {fuelPrice:62,years:3,mileage:15000};
+const defaults = {years:3,mileage:15000};
 let state = {cars:[null,null],custom:[false,false],results:null};
 let toastTimer;
 function notify(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
@@ -35,6 +35,7 @@ function usePreset(key){
 function renderForms(){
  [0,1].forEach(i=>{
  const c=state.cars[i],n=i+1;$("#formTitle"+n).textContent=c.name;
+ if(!Number.isFinite(Number(c.energyPrice)))c.energyPrice=c.fuel==="electric"?12:62;
  const field=(label,key,value,unit="",step="1",min="0")=>'<div class="field"><label>'+label+'</label><div class="input-with-unit"><input data-car="'+i+'" data-key="'+key+'" type="number" min="'+min+'" step="'+step+'" value="'+esc(value)+'">'+(unit?'<span>'+unit+'</span>':"")+'</div></div>';
  const select=(label,key,opts,val)=>'<div class="field"><label>'+label+'</label><select data-car="'+i+'" data-key="'+key+'">'+opts.map(o=>'<option value="'+o[0]+'" '+(o[0]===val?"selected":"")+'>'+o[1]+'</option>').join("")+'</select></div>';
  const fuelOpts=Object.entries(fuelNames).map(([k,v])=>[k,v]);
@@ -44,6 +45,7 @@ function renderForms(){
  field("Мощность двигателя","hp",c.hp,"л.с.","1","1")+
  select("Тип двигателя","fuel",fuelOpts,c.fuel)+
  field("Расход на 100 км","consumption",c.consumption,c.fuel==="electric"?"кВт·ч":"л","0.1","0.1")+
+ field("Цена топлива / энергии","energyPrice",c.energyPrice,c.fuel==="electric"?"₽/кВт·ч":"₽/л","0.1","0")+
  field("Плановое ТО в год","service",c.service,"₽","1000","0")+
  field("ОСАГО в год (оценка)","insurance",c.insurance,"₽","500","0")+
  field("Потеря цены за 3 года","depreciation",Math.round(c.depreciation*100),"%","1","0")+
@@ -56,10 +58,7 @@ function renderForms(){
  });
  updateFuelPriceUnit();
 }
-function updateFuelPriceUnit(){
- const f=state.cars[0]?.fuel==="electric"&&state.cars[1]?.fuel==="electric"?"₽/кВт·ч":"₽/л";
- $("#fuelUnit").textContent=f;
-}
+function updateFuelPriceUnit(){}
 function readForms(){
  $$("[data-car]").forEach(el=>{
  const i=Number(el.dataset.car),key=el.dataset.key;let v=el.value;
@@ -72,35 +71,38 @@ function readForms(){
  });
  $$("[data-loan]").forEach(el=>{const c=state.cars[Number(el.dataset.loan)];c.finance[el.dataset.key]=Number(el.value)||0});
 }
-function annuity(principal,annualRate,months){
+function annuity(principal,annualRate,months,paidMonths=months){
  if(principal<=0||months<=0)return {payment:0,total:0,interest:0};
  const r=annualRate/1200;
  const payment=r===0?principal/months:principal*r/(1-Math.pow(1+r,-months));
- const total=payment*months;return {payment,total,interest:Math.max(0,total-principal)};
+ let balance=principal,interest=0,totalPaid=0;
+ for(let m=0;m<Math.min(months,paidMonths);m++){const monthInterest=balance*r;const principalPart=Math.min(balance,payment-monthInterest);interest+=monthInterest;balance-=principalPart;totalPaid+=payment;}
+ return {payment,total:totalPaid,interest:Math.max(0,interest)};
 }
-function calculateCar(c,years,mileage,fuelPrice){
+function calculateCar(c,years,mileage){
  const annualDistance=mileage, distance=annualDistance*years;
  const resaleLoss=Math.min(.85,c.depreciation*Math.pow(years/3,0.82));
  const depreciation=c.price*resaleLoss;
- const unitPrice=fuelPrice;
+ const unitPrice=Math.max(0,Number(c.energyPrice)||0);
  const energy=distance/100*c.consumption*unitPrice;
  const taxRate=c.hp<=100?12:c.hp<=150?25:c.hp<=200?50:c.hp<=250?75:150;
  const tax=c.fuel==="electric"?0:c.hp*taxRate*years;
  const insurance=c.insurance*years;
  const service=c.service*years;
- const finance=c.finance?.mode==="loan"?annuity(Math.max(0,c.price-Math.min(c.price,c.finance.down||0)),c.finance.rate||0,Math.max(1,(c.finance.term||1)*12)): {payment:0,total:0,interest:0};
- const creditInterest=finance.interest*Math.min(1,(years*12)/Math.max(1,(c.finance.term||1)*12));
+ const loanMonths=Math.max(1,(c.finance?.term||1)*12);
+ const finance=c.finance?.mode==="loan"?annuity(Math.max(0,c.price-Math.min(c.price,c.finance.down||0)),c.finance.rate||0,loanMonths,Math.min(years*12,loanMonths)): {payment:0,total:0,interest:0};
+ const creditInterest=finance.interest;
  const total=depreciation+energy+tax+insurance+service+creditInterest;
  return {distance,depreciation,energy,tax,insurance,service,creditInterest,total,perKm:distance?total/distance:0,monthly:finance.payment,resaleValue:c.price-depreciation};
 }
 function getSettings(){
- const years=Number($("#years").value),mileage=Number($("#mileage").value),fuelPrice=Number($("#fuelPrice").value);
- if(![1,3,5].includes(years)||!Number.isFinite(mileage)||mileage<1000||mileage>100000||!Number.isFinite(fuelPrice)||fuelPrice<0)throw new Error("Проверь срок владения, пробег и стоимость топлива.");
- return {years,mileage,fuelPrice};
+ const years=Number($("#years").value),mileage=Number($("#mileage").value);
+ if(![1,3,5].includes(years)||!Number.isFinite(mileage)||mileage<1000||mileage>100000)throw new Error("Проверь срок владения и годовой пробег.");
+ return {years,mileage};
 }
 function runCalculation(){
  readForms();const s=getSettings();
- const results=state.cars.map(c=>calculateCar(c,s.years,s.mileage,s.fuelPrice));
+ const results=state.cars.map(c=>calculateCar(c,s.years,s.mileage));
  state.results={...s,cars:clone(state.cars),results};
  renderResults();updateUrl();showStep(3);
 }
@@ -117,14 +119,14 @@ function renderResults(){
  $("#resultDetails").innerHTML=cs.map((c,i)=>{const r=results[i];return '<article class="detail-card"><h4>Авто 0'+(i+1)+' · '+esc(c.name)+'</h4>'+[['Потеря стоимости',r.depreciation],['Топливо / энергия',r.energy],['Транспортный налог',r.tax],['ОСАГО',r.insurance],['Плановое ТО',r.service],['Переплата по кредиту',r.creditInterest],['Остаточная стоимость',r.resaleValue]].map(([k,v])=>'<div class="detail-row"><span>'+k+'</span><b>'+money(v)+'</b></div>').join("")+'</article>'}).join("");
 }
 function serializable(){
- return {v:1,years:Number($("#years").value),mileage:Number($("#mileage").value),fuelPrice:Number($("#fuelPrice").value),cars:state.cars.map(c=>({...c}))};
+ return {v:1,years:Number($("#years").value),mileage:Number($("#mileage").value),cars:state.cars.map(c=>({...c}))};
 }
 function updateUrl(){
  try{const json=JSON.stringify(serializable());const encoded=btoa(unescape(encodeURIComponent(json)));const url=new URL(location.href);url.searchParams.set("duel",encoded);url.searchParams.delete("car1");url.searchParams.delete("car2");history.replaceState(null,"",url)}catch(e){console.warn("URL encoding failed",e)}
 }
 function loadFromUrl(){
  const p=new URLSearchParams(location.search);
- if(p.has("duel")){try{const obj=JSON.parse(decodeURIComponent(escape(atob(p.get("duel")))));if(obj.v===1&&Array.isArray(obj.cars)&&obj.cars.length===2){state.cars=obj.cars.map((c,i)=>({...makeDefault(c.id),...c,finance:c.finance||{mode:"cash"}}));$("#years").value=[1,3,5].includes(Number(obj.years))?obj.years:3;$("#mileage").value=Math.min(100000,Math.max(1000,Number(obj.mileage)||15000));$("#fuelPrice").value=Math.max(0,Number(obj.fuelPrice)||62);return true}}catch(e){console.warn("Invalid duel URL",e)}}
+ if(p.has("duel")){try{const obj=JSON.parse(decodeURIComponent(escape(atob(p.get("duel")))));if(obj.v===1&&Array.isArray(obj.cars)&&obj.cars.length===2){state.cars=obj.cars.map((c,i)=>({...makeDefault(c.id),...c,finance:c.finance||{mode:"cash"}}));$("#years").value=[1,3,5].includes(Number(obj.years))?obj.years:3;$("#mileage").value=Math.min(100000,Math.max(1000,Number(obj.mileage)||15000));return true}}catch(e){console.warn("Invalid duel URL",e)}}
  const ids=[p.get("car1"),p.get("car2")];if(ids.some(Boolean)){ids.forEach((id,i)=>{if(carById(id))chooseCar(i,id)});return true}return false;
 }
 async function copyLink(){
@@ -170,8 +172,7 @@ function bind(){
  $("#newDuel").addEventListener("click",()=>{history.replaceState(null,"",location.pathname);state.cars=[makeDefault(cars[0].id),makeDefault(cars[1].id)];state.results=null;fillSelects();preview(0);preview(1);showStep(1)});
  $("#themeToggle").addEventListener("click",()=>{document.body.classList.toggle("light");localStorage.setItem("avt_theme",document.body.classList.contains("light")?"light":"dark")});
  $("#toTop").addEventListener("click",e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})});
- $("#fuelPrice").addEventListener("change",updateFuelPriceUnit);
- document.addEventListener("change",e=>{if(e.target.matches('[data-car][data-key="fuel"]')){const i=Number(e.target.dataset.car);state.cars[i].fuel=e.target.value;renderForms();updateFuelPriceUnit()}});
+ document.addEventListener("change",e=>{if(e.target.matches('[data-car][data-key="fuel"]')){readForms();const i=Number(e.target.dataset.car);state.cars[i].fuel=e.target.value;state.cars[i].energyPrice=state.cars[i].fuel==="electric"?12:62;renderForms()}});
  document.addEventListener("click",e=>{const b=e.target.closest("[data-finance]");if(!b)return;const i=Number(b.dataset.finance),mode=b.dataset.mode;state.cars[i].finance.mode=mode;$$('[data-finance="'+i+'"]').forEach(x=>x.classList.toggle("active",x.dataset.mode===mode));$("#finance"+i).style.display=mode==="loan"?"grid":"none"});
 }
 function init(){

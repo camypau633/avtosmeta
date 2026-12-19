@@ -10,7 +10,7 @@ function notify(msg){const el=$("#toast");el.textContent=msg;el.classList.add("s
 function clone(v){return JSON.parse(JSON.stringify(v))}
 function carById(id){return cars.find(c=>c.id===id)}
 function makeDefault(id){return clone(carById(id)||cars[0])}
-function filteredCars(i){const q=$("#car"+(i+1)+"Search").value.trim().toLocaleLowerCase("ru");return cars.filter(c=>!q||(c.name+" "+c.year+" "+c.kind).toLocaleLowerCase("ru").includes(q))}
+function filteredCars(i){const q=$("#car"+(i+1)+"Search").value.trim().toLocaleLowerCase("ru");return cars.filter(c=>!q||(c.name+" "+(c.brand||"")+" "+c.year+" "+c.kind).toLocaleLowerCase("ru").includes(q)).sort((a,b)=>(a.brand||"").localeCompare(b.brand||"","ru")||a.name.localeCompare(b.name,"ru"))}
 function fillSelect(i){
  const sel=$("#car"+(i+1)+"Select"),current=state.cars[i]?.id,list=filteredCars(i);
  sel.innerHTML=list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name+" · "+c.year+" · "+money(c.price))+'</option>').join("");
@@ -109,6 +109,6 @@ function bind(){
  document.addEventListener("change",e=>{if(e.target.matches('[data-car][data-key="fuel"]')){readForms();const i=Number(e.target.dataset.car),c=state.cars[i];c.energyPrice=c.fuel==="electric"?12:63;renderForms()}});
  document.addEventListener("click",e=>{const b=e.target.closest("[data-finance]");if(!b)return;const i=Number(b.dataset.finance),mode=b.dataset.mode;state.cars[i].finance.mode=mode;$$('[data-finance="'+i+'"]').forEach(x=>x.classList.toggle("active",x.dataset.mode===mode));$("#finance"+i).style.display=mode==="loan"?"grid":"none"});
 }
-function init(){if(cars.length!==45){console.warn("Expected 45 catalog cars, found",cars.length);notify("Проверьте локальный каталог автомобилей.")}if(!cars.length){notify("Не удалось загрузить каталог.");return}state.cars=[makeDefault("haval-jolion"),makeDefault("toyota-rav4")];const fromUrl=loadFromUrl();bind();fillSelects();renderForms();[0,1].forEach(preview);try{if(localStorage.getItem("avt_theme")==="light")document.body.classList.add("light")}catch(e){}if(fromUrl){showStep(2);notify("Параметры из ссылки загружены. Проверьте их и нажмите «Посчитать».")}}
+function init(){const count=$("#catalogCount");if(count)count.textContent=cars.length+" моделей";if(cars.length<100){console.warn("Catalog contains fewer than 100 cars:",cars.length);notify("Каталог загружен не полностью.")}if(!cars.length){notify("Не удалось загрузить каталог.");return}state.cars=[makeDefault("haval-jolion"),makeDefault("toyota-rav4")];const fromUrl=loadFromUrl();bind();fillSelects();renderForms();[0,1].forEach(preview);try{if(localStorage.getItem("avt_theme")==="light")document.body.classList.add("light")}catch(e){}if(fromUrl){showStep(2);notify("Параметры из ссылки загружены. Проверьте их и нажмите «Посчитать».")}}
 document.addEventListener("DOMContentLoaded",init);
 })();

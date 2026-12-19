@@ -118,7 +118,7 @@ def extract_js_array(source):
         if in_string:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == '"':
                 in_string = False
@@ -379,12 +379,7 @@ def main():
     metadata["last_updated"] = datetime.now(timezone.utc).astimezone().strftime("%d.%m.%Y")
     metadata["last_updated_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     metadata.setdefault("source", "CBR FX + optional public dealer XML/YML feeds")
-    metadata.setdefault("currency_index", {
-        "price_fx_exposure": PRICE_FX_EXPOSURE,
-        "service_fx_exposure": SERVICE_FX_EXPOSURE,
-        "max_weekly_price_change": MAX_WEEKLY_PRICE_CHANGE,
-        "max_weekly_service_change": MAX_WEEKLY_SERVICE_CHANGE,
-    })
+    metadata.setdefault("currency_index", "price exposure 65%; service exposure 30%; weekly caps 15% and 10%")
 
     try:
         updated_source = render_file(

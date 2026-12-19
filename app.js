@@ -122,7 +122,7 @@ function serializable(){
  return {v:1,years:Number($("#years").value),mileage:Number($("#mileage").value),cars:state.cars.map(c=>({...c}))};
 }
 function updateUrl(){
- try{const json=JSON.stringify(serializable());const encoded=btoa(unescape(encodeURIComponent(json)));const url=new URL(location.href);url.searchParams.set("duel",encoded);url.searchParams.delete("car1");url.searchParams.delete("car2");history.replaceState(null,"",url)}catch(e){console.warn("URL encoding failed",e)}
+ try{const json=JSON.stringify(serializable());const encoded=btoa(unescape(encodeURIComponent(json)));const url=new URL(location.href);url.searchParams.set("car1",state.cars[0].id||"custom");url.searchParams.set("car2",state.cars[1].id||"custom");url.searchParams.set("duel",encoded);history.replaceState(null,"",url)}catch(e){console.warn("URL encoding failed",e)}
 }
 function loadFromUrl(){
  const p=new URLSearchParams(location.search);

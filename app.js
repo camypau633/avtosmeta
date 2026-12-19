@@ -80,7 +80,7 @@ async function copyLink(){updateUrl();try{await navigator.clipboard.writeText(lo
 function drawShareCard(){
  const canvas=$("#shareCanvas"),ctx=canvas.getContext("2d"),{years,results,cars:cs}=state.results,a=results[0],b=results[1],winner=a.total<=b.total?0:1,diff=Math.abs(a.total-b.total);
  ctx.fillStyle="#111820";ctx.fillRect(0,0,1080,1080);ctx.fillStyle="#19232d";ctx.fillRect(42,42,996,996);ctx.strokeStyle="#c6f05b";ctx.lineWidth=2;ctx.strokeRect(42,42,996,996);
- ctx.fillStyle="#c6f05b";ctx.fillRect(78,78,8,42);ctx.fillStyle="#f2f4f5";ctx.font="900 30px Arial";ctx.fillText("AVTODUEL",101,110);ctx.fillStyle="#a4b0ba";ctx.font="600 15px Arial";ctx.fillText("СРАВНЕНИЕ СТОИМОСТИ ВЛАДЕНИЯ",78,151);
+ ctx.fillStyle="#c6f05b";ctx.fillRect(78,78,8,42);ctx.fillStyle="#f2f4f5";ctx.font="900 30px Arial";ctx.fillText("AVTOSMETA",101,110);ctx.fillStyle="#a4b0ba";ctx.font="600 15px Arial";ctx.fillText("СРАВНЕНИЕ СТОИМОСТИ ВЛАДЕНИЯ",78,151);
  ctx.fillStyle="#f2f4f5";ctx.font="800 44px Arial";ctx.fillText("СОВОКУПНЫЕ РАСХОДЫ",78,226);ctx.fillText("ЗА ВЫБРАННЫЙ ПЕРИОД",78,278);
  ctx.fillStyle="#a4b0ba";ctx.font="18px Arial";ctx.fillText(years+" "+(years===1?"ГОД":years<5?"ГОДА":"ЛЕТ")+"  /  "+money(state.results.mileage)+" КМ В ГОД",80,322);
  const drawCar=(x,c,r,i)=>{ctx.fillStyle="#202c37";ctx.fillRect(x,365,442,300);ctx.strokeStyle=i===winner?"#c6f05b":"#46545f";ctx.lineWidth=2;ctx.strokeRect(x,365,442,300);ctx.fillStyle=i===winner?"#c6f05b":"#6db8df";ctx.font="800 17px Arial";ctx.fillText("АВТОМОБИЛЬ 0"+(i+1),x+25,407);ctx.fillStyle="#f2f4f5";ctx.font="800 28px Arial";wrap(ctx,c.name,x+25,456,390,34,2);ctx.fillStyle="#a4b0ba";ctx.font="16px Arial";ctx.fillText(c.kind,x+25,535);ctx.fillStyle="#f2f4f5";ctx.font="800 34px Arial";ctx.fillText(money(r.total),x+25,594);ctx.fillStyle="#a4b0ba";ctx.font="17px Arial";ctx.fillText(number(r.perKm)+" ₽ / КМ",x+25,630);if(i===winner){ctx.fillStyle="#c6f05b";ctx.font="800 13px Arial";ctx.fillText("НИЖЕ СТОИМОСТЬ ВЛАДЕНИЯ",x+250,407)}};
@@ -90,10 +90,10 @@ function drawShareCard(){
  ctx.fillStyle="#a4b0ba";ctx.font="17px Arial";ctx.fillText(diff<1?"По указанным параметрам значения близки.":cs[winner].name+" имеет меньшую расчётную стоимость владения.",80,851);
  ctx.strokeStyle="#46545f";ctx.beginPath();ctx.moveTo(78,902);ctx.lineTo(1000,902);ctx.stroke();
  ctx.fillStyle="#a4b0ba";ctx.font="15px Arial";ctx.fillText("Топливо · налог · ОСАГО · ТО · кредит · потеря цены",80,940);
- ctx.fillStyle="#c6f05b";ctx.font="800 17px Arial";ctx.fillText("AVTODUEL",80,984);ctx.fillStyle="#a4b0ba";ctx.font="13px Arial";ctx.fillText("Ориентировочный расчёт · camypau633.github.io/AvtoDuel",202,984);
+ ctx.fillStyle="#c6f05b";ctx.font="800 17px Arial";ctx.fillText("AVTOSMETA",80,984);ctx.fillStyle="#a4b0ba";ctx.font="13px Arial";ctx.fillText("Ориентировочный расчёт · camypau633.github.io/avtosmeta",202,984);
 }
 function wrap(ctx,text,x,y,maxWidth,lineHeight,maxLines){const words=String(text).split(/\s+/);let line="",lines=0;for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight;lines++;if(lines>=maxLines-1)break}else line=test}if(line){let out=line;while(ctx.measureText(out).width>maxWidth&&out.length>3)out=out.slice(0,-2)+"…";ctx.fillText(out,x,y)}}
-function downloadCard(){if(!state.results)return;drawShareCard();const link=document.createElement("a");link.download="avtoduel-result.png";link.href=$("#shareCanvas").toDataURL("image/png");link.click()}
+function downloadCard(){if(!state.results)return;drawShareCard();const link=document.createElement("a");link.download="avtosmeta-result.png";link.href=$("#shareCanvas").toDataURL("image/png");link.click()}
 function makeCustom(i){readForms();const c=state.cars[i];const name=prompt("Как назвать автомобиль?",c.name);if(name!==null){c.name=name.trim()||"Мой автомобиль";c.id="custom-"+(i+1);$("#car"+(i+1)+"Search").value="";fillSelect(i);renderForms();showStep(2)}}
 function bind(){
  [0,1].forEach(i=>{$("#car"+(i+1)+"Search").addEventListener("input",()=>fillSelect(i));$("#car"+(i+1)+"Select").addEventListener("change",e=>chooseCar(i,e.target.value))});

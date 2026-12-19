@@ -1920,4 +1920,10 @@ window.CARS_DATA = [
     "energyPrice": 63,
     "kind": "Бензин · кроссовер"
   }
-];
+ ];
+
+// Налоговая мощность хранится отдельно от пиковой. Значения по умолчанию требуют сверки с регистрационными документами конкретной модификации.
+window.CARS_DATA.forEach(function (car) {
+  if (!Number.isFinite(Number(car.taxHp))) car.taxHp = Number(car.hp) || 0;
+  if (!car.steering) car.steering = "left";
+});
